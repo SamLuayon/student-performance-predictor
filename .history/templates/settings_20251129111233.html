@@ -1,0 +1,356 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<div class="mb-8">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">System Settings</h1>
+    <p class="text-sm text-slate-500 mt-1">Manage application configuration, user access, and prediction thresholds.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <div class="lg:col-span-2 space-y-6">
+        
+        <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                    Prediction Thresholds
+                </h3>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">Global Settings</span>
+            </div>
+            
+            <form action="#">
+                <div class="space-y-8">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <label for="risk-cutoff" class="text-sm font-medium text-slate-700">"At Risk" Cutoff</label>
+                            <span id="risk-val" class="text-sm font-bold text-rose-600">&lt; 60%</span>
+                        </div>
+                        <input id="risk-cutoff" type="range" value="60" min="0" max="100" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600">
+                        <p class="mt-2 text-xs text-slate-500">Students scoring below <span id="risk-text">60</span>% are flagged as <strong>Critical Risk</strong>.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <label for="safe-cutoff" class="text-sm font-medium text-slate-700">"Safe" Threshold</label>
+                            <span id="safe-val" class="text-sm font-bold text-emerald-600">&gt; 80%</span>
+                        </div>
+                        <input id="safe-cutoff" type="range" value="80" min="0" max="100" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <p class="mt-2 text-xs text-slate-500">Students scoring above <span id="safe-text">80</span>% are marked <strong>Safe</strong>.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-4 border-t border-slate-100 flex justify-end">
+                    <button type="button" onclick="showToast('Thresholds updated successfully.')" class="px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors shadow-sm">
+                        Update Thresholds
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    Manage Accounts
+                </h3>
+                <button data-modal-target="addUserModal" data-modal-toggle="addUserModal" class="text-sm text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded-md font-medium transition-colors shadow-sm">
+                    + Add User
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-slate-500">
+                    <thead class="text-xs text-slate-700 uppercase bg-slate-50">
+                        <tr>
+                            <th scope="col" class="px-4 py-3">User</th>
+                            <th scope="col" class="px-4 py-3">Role</th>
+                            <th scope="col" class="px-4 py-3">Status</th>
+                            <th scope="col" class="px-4 py-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-medium text-slate-900">Admin User (You)</td>
+                            <td class="px-4 py-3">Administrator</td>
+                            <td class="px-4 py-3"><span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded">Active</span></td>
+                            <td class="px-4 py-3 text-right"><span class="text-slate-400 cursor-not-allowed">Edit</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-medium text-slate-900">John Doe</td>
+                            <td class="px-4 py-3">Teacher</td>
+                            <td class="px-4 py-3"><span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded">Active</span></td>
+                            <td class="px-4 py-3 text-right">
+                                <button data-modal-target="editUserModal" data-modal-toggle="editUserModal" class="text-indigo-600 hover:underline font-medium">Edit</button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-medium text-slate-900">Jane Smith</td>
+                            <td class="px-4 py-3">Teacher</td>
+                            <td class="px-4 py-3"><span class="bg-gray-100 text-gray-800 text-xs font-medium px-2 py-0.5 rounded">Inactive</span></td>
+                            <td class="px-4 py-3 text-right">
+                                <button data-modal-target="editUserModal" data-modal-toggle="editUserModal" class="text-indigo-600 hover:underline font-medium">Edit</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-4">System Status</h3>
+            <div class="space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-500">Database Connection</span>
+                    <span class="text-emerald-600 font-medium flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Online</span>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-500">Model Engine</span>
+                    <span class="text-emerald-600 font-medium flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Ready</span>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-500">Last Backup</span>
+                    <span class="text-slate-900 font-medium">2 hours ago</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl">
+            <h3 class="text-base font-bold text-slate-900 mb-2">Data Management</h3>
+            <p class="text-xs text-slate-500 mb-4">Create a secure backup of all student records and prediction history.</p>
+            
+            <button class="w-full flex items-center justify-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors mb-3">
+                <svg class="w-4 h-4 mr-2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download Backup (.SQL)
+            </button>
+            <button onclick="confirmAction('clear_logs')" class="w-full flex items-center justify-center px-4 py-2 text-sm font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 transition-colors">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                Clear All Logs
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="addUserModal" tabindex="-1" aria-hidden="true" class="fixed top-0 left-0 right-0 z-50 hidden w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative w-full max-w-md max-h-full">
+        <div class="relative bg-white rounded-xl shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between p-5 border-b rounded-t border-slate-100">
+                <h3 class="text-lg font-bold text-slate-900">Add New User</h3>
+                <button type="button" class="text-slate-400 bg-transparent hover:bg-slate-100 hover:text-slate-900 rounded-lg text-sm w-8 h-8 ml-auto inline-flex justify-center items-center" data-modal-hide="addUserModal">
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/></svg>
+                </button>
+            </div>
+            <form id="addUserForm" class="p-6 space-y-4">
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-slate-700">Email Address</label>
+                    <input type="email" required class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-slate-700">Full Name</label>
+                    <input type="text" required class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
+                </div>
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-slate-700">Password</label>
+                    <input type="password" required class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-slate-700">Role</label>
+                        <select class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
+                            <option>Teacher</option>
+                            <option>Admin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-slate-700">Status</label>
+                        <select class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
+                            <option>Active</option>
+                            <option>Inactive</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="pt-2">
+                    <button type="submit" class="w-full text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:outline-none focus:ring-indigo-300 font-bold rounded-lg text-sm px-5 py-3 text-center transition-all">Create Account</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="editUserModal" tabindex="-1" aria-hidden="true" class="fixed top-0 left-0 right-0 z-50 hidden w-full p-4 overflow-x-hidden overflow-y-auto md:inset-0 h-[calc(100%-1rem)] max-h-full">
+    <div class="relative w-full max-w-md max-h-full">
+        <div class="relative bg-white rounded-xl shadow-2xl border border-slate-100">
+            <div class="flex items-center justify-between p-5 border-b rounded-t border-slate-100">
+                <h3 class="text-lg font-bold text-slate-900">Edit User</h3>
+                <button type="button" class="text-slate-400 bg-transparent hover:bg-slate-100 hover:text-slate-900 rounded-lg text-sm w-8 h-8 ml-auto inline-flex justify-center items-center" data-modal-hide="editUserModal">
+                    <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/></svg>
+                </button>
+            </div>
+            <form id="editUserForm" class="p-6 space-y-4">
+                <div>
+                    <label class="block mb-2 text-sm font-medium text-slate-700">Email Address</label>
+                    <input type="email" value="john@school.edu" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
+                </div>
+                <div class="pt-2 border-t border-slate-100">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">Security</h4>
+                    <div>
+                        <label class="block mb-2 text-sm font-medium text-slate-700">Reset Password (Optional)</label>
+                        <input type="password" placeholder="Leave blank to keep current" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
+                    </div>
+                </div>
+                <div class="flex gap-3 pt-2">
+                    <button type="submit" class="w-full text-white bg-indigo-600 hover:bg-indigo-700 font-bold rounded-lg text-sm px-5 py-3 text-center transition-all">Save Changes</button>
+                    <button type="button" onclick="confirmAction('delete_user')" class="w-full text-rose-600 bg-white border border-rose-200 hover:bg-rose-50 focus:ring-4 focus:outline-none focus:ring-rose-100 font-bold rounded-lg text-sm px-5 py-3 text-center transition-all">Delete</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="popup-modal" tabindex="-1" class="fixed inset-0 z-[80] hidden items-center justify-center bg-gray-900/50 backdrop-blur-sm p-4 overflow-x-hidden overflow-y-auto">
+    <div class="relative w-full max-w-md">
+        <div class="relative bg-white rounded-xl shadow-2xl border border-slate-100">
+            <button type="button" id="closeWarningX" class="absolute top-3 right-2.5 text-slate-400 bg-transparent hover:bg-slate-100 hover:text-slate-900 rounded-lg text-sm w-8 h-8 ml-auto inline-flex justify-center items-center">
+                <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/></svg>
+                <span class="sr-only">Close modal</span>
+            </button>
+            <div class="p-6 text-center">
+                <svg class="mx-auto mb-4 text-slate-400 w-12 h-12" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 20 20">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 11V6m0 8h.01M19 10a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+                </svg>
+                <h3 class="mb-5 text-lg font-normal text-slate-600">Are you sure you want to perform this action?</h3>
+                <button id="confirmBtn" type="button" class="text-white bg-rose-600 hover:bg-rose-700 focus:ring-4 focus:outline-none focus:ring-rose-300 font-medium rounded-lg text-sm inline-flex items-center px-5 py-2.5 text-center mr-2">
+                    Yes, I'm sure
+                </button>
+                <button id="cancelWarningBtn" type="button" class="text-slate-500 bg-white hover:bg-slate-100 focus:ring-4 focus:outline-none focus:ring-slate-200 rounded-lg border border-slate-200 text-sm font-medium px-5 py-2.5 hover:text-slate-900 focus:z-10">No, cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast-notification" class="fixed top-5 right-5 flex items-center w-full max-w-xs p-4 space-x-3 text-emerald-800 bg-emerald-50 rounded-xl shadow-lg border border-emerald-100 transition-opacity duration-300 opacity-0 invisible z-[90]" role="alert">
+    <div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 bg-white text-emerald-500 rounded-lg shadow-sm border border-emerald-100">
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 8.207-4 4a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 0 1 1.414 1.414Z"/>
+        </svg>
+    </div>
+    <div class="pl-1 text-sm font-semibold" id="toast-message">Action successful.</div>
+    <button type="button" class="ml-auto -mx-1.5 -my-1.5 bg-emerald-50 text-emerald-500 hover:text-emerald-900 rounded-lg focus:ring-2 focus:ring-emerald-300 p-1.5 hover:bg-emerald-100 inline-flex items-center justify-center h-8 w-8" data-dismiss-target="#toast-notification" aria-label="Close">
+        <span class="sr-only">Close</span>
+        <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/></svg>
+    </button>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        
+        // --- 1. SLIDERS ---
+        const riskInput = document.getElementById('risk-cutoff');
+        const riskVal = document.getElementById('risk-val');
+        const riskText = document.getElementById('risk-text');
+        const safeInput = document.getElementById('safe-cutoff');
+        const safeVal = document.getElementById('safe-val');
+        const safeText = document.getElementById('safe-text');
+
+        if(riskInput) {
+            riskInput.addEventListener('input', (e) => {
+                riskVal.innerHTML = `&lt; ${e.target.value}%`;
+                riskText.innerText = e.target.value;
+            });
+        }
+        if(safeInput) {
+            safeInput.addEventListener('input', (e) => {
+                safeVal.innerHTML = `&gt; ${e.target.value}%`;
+                safeText.innerText = e.target.value;
+            });
+        }
+
+        // --- 2. WARNING MODAL CONTROLS (Manual Logic) ---
+        const warningModal = document.getElementById('popup-modal');
+        const cancelBtn = document.getElementById('cancelWarningBtn');
+        const closeX = document.getElementById('closeWarningX');
+
+        // Functions to Show/Hide Warning Manually
+        window.showWarning = function() {
+            warningModal.classList.remove('hidden');
+            warningModal.classList.add('flex'); // Enable flex centering
+        }
+        
+        window.hideWarning = function() {
+            warningModal.classList.add('hidden');
+            warningModal.classList.remove('flex');
+        }
+
+        // Bind Close Actions
+        cancelBtn.addEventListener('click', window.hideWarning);
+        closeX.addEventListener('click', window.hideWarning);
+
+        // --- 3. TOAST LOGIC ---
+        window.showToast = function(message) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.remove('invisible', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.classList.add('invisible'), 300);
+            }, 3000);
+        }
+
+        // --- 4. CONFIRMATION FLOW ---
+        let pendingAction = null;
+
+        window.confirmAction = function(actionType) {
+            pendingAction = actionType;
+            window.showWarning();
+            
+            // Re-bind Confirm Button
+            const confirmBtn = document.getElementById('confirmBtn');
+            const newBtn = confirmBtn.cloneNode(true);
+            confirmBtn.parentNode.replaceChild(newBtn, confirmBtn);
+            
+            newBtn.addEventListener('click', function() {
+                window.hideWarning();
+                executeAction();
+            });
+        }
+
+        function executeAction() {
+            if (pendingAction === 'delete_user') {
+                // Manually close the Edit Modal (using Flowbite trigger)
+                const editModalClose = document.querySelector('[data-modal-hide="editUserModal"]');
+                if(editModalClose) editModalClose.click();
+                
+                showToast('User account deleted.');
+            } else if (pendingAction === 'clear_logs') {
+                showToast('All system logs have been cleared.');
+            }
+            pendingAction = null;
+        }
+
+        // --- 5. FORM SUBMITS ---
+        const addUserForm = document.getElementById('addUserForm');
+        if(addUserForm) {
+            addUserForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Close Modal
+                document.querySelector('[data-modal-hide="addUserModal"]').click();
+                showToast('New user account created successfully.');
+                this.reset();
+            });
+        }
+
+        const editUserForm = document.getElementById('editUserForm');
+        if(editUserForm) {
+            editUserForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                document.querySelector('[data-modal-hide="editUserModal"]').click();
+                showToast('User details updated successfully.');
+            });
+        }
+    });
+</script>
+
+{% endblock content %}

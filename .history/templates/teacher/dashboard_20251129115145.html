@@ -1,0 +1,210 @@
+{% extends "teacher/_base_teacher.html" %}
+
+{% block content %}
+
+<div class="mb-8">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold tracking-tight text-slate-900">Dashboard Overview</h1>
+            <p class="text-sm text-slate-500 mt-1">Welcome back, Admin. Performance metrics for <span class="font-medium text-slate-900">Fall Semester 2025</span>.</p>
+        </div>
+        <div class="flex gap-3">
+            <button class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg shadow-sm hover:bg-slate-50 hover:text-slate-900 transition-all focus:ring-2 focus:ring-offset-1 focus:ring-slate-200">
+                <svg class="w-4 h-4 mr-2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Export CSV
+            </button>
+            <a href="#" class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white rounded-lg bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-200 transition-all hover:shadow-md focus:ring-2 focus:ring-offset-1 focus:ring-indigo-600">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.5v15m7.5-7.5h-15" /></svg>
+                New Prediction
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 gap-5 mb-8 sm:grid-cols-2 lg:grid-cols-4">
+    
+    <div class="group p-5 bg-white border border-slate-200 rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Students</h3>
+            <div class="p-2 rounded-lg bg-indigo-50 text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+            </div>
+        </div>
+        <div class="flex items-end justify-between">
+            <span class="text-3xl font-bold text-slate-800 tracking-tight">2,543</span>
+            <span class="text-xs font-medium text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-1 rounded-md mb-1">+12%</span>
+        </div>
+    </div>
+
+    <div class="group p-5 bg-white border border-slate-200 rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">At Risk</h3>
+            <div class="p-2 rounded-lg bg-rose-50 text-rose-600 group-hover:bg-rose-600 group-hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+            </div>
+        </div>
+        <div class="flex items-end justify-between">
+            <span class="text-3xl font-bold text-slate-800 tracking-tight">128</span>
+            <span class="text-xs text-slate-400 font-medium mb-2">Attention needed</span>
+        </div>
+    </div>
+
+    <div class="group p-5 bg-white border border-slate-200 rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Pass Rate</h3>
+            <div class="p-2 rounded-lg bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+        </div>
+        <div class="flex items-end justify-between">
+            <span class="text-3xl font-bold text-slate-800 tracking-tight">85.4%</span>
+            <span class="text-xs font-medium text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-1 rounded-md mb-1">+2.1%</span>
+        </div>
+    </div>
+
+    <div class="group p-5 bg-white border border-slate-200 rounded-xl shadow-[0_2px_10px_-3px_rgba(6,81,237,0.1)] hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+        <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Analyzed Today</h3>
+            <div class="p-2 rounded-lg bg-purple-50 text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+            </div>
+        </div>
+        <div class="flex items-end justify-between">
+            <span class="text-3xl font-bold text-slate-800 tracking-tight">24</span>
+            <span class="text-xs text-slate-400 font-medium mb-2">Students</span>
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    
+    <div class="lg:col-span-2 flex flex-col h-full">
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm flex-1 overflow-hidden">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/30">
+                <h3 class="text-base font-semibold text-slate-800">Recent Student Activity</h3>
+                <a href="{% url 'student_list' %}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 transition-colors uppercase tracking-wide">View All &rarr;</a>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-slate-500 uppercase bg-slate-50 border-b border-slate-200">
+                        <tr>
+                            <th scope="col" class="px-6 py-3 font-semibold">Student</th>
+                            <th scope="col" class="px-6 py-3 font-semibold">Prediction</th>
+                            <th scope="col" class="px-6 py-3 font-semibold">Confidence</th>
+                            <th scope="col" class="px-6 py-3 font-semibold text-right">Analyzed</th>
+                            <th scope="col" class="px-4 py-3"></th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50 transition-colors group">
+                            <td class="px-6 py-4">
+                                <div class="font-medium text-slate-900">Sarah Jenkins</div>
+                                <div class="text-xs font-mono text-slate-400 mt-0.5">ID: 2024-001</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center gap-1.5 py-1 px-2 rounded-md text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                                    Pass
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-slate-600 font-medium">92%</td>
+                            <td class="px-6 py-4 text-right text-slate-400 text-xs">2m ago</td>
+                            <td class="px-4 py-4 text-right">
+                                <button class="text-slate-400 hover:text-indigo-600 transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors group">
+                            <td class="px-6 py-4">
+                                <div class="font-medium text-slate-900">Michael Chen</div>
+                                <div class="text-xs font-mono text-slate-400 mt-0.5">ID: 2024-045</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center gap-1.5 py-1 px-2 rounded-md text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                    At Risk
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-slate-600 font-medium">88%</td>
+                            <td class="px-6 py-4 text-right text-slate-400 text-xs">1h ago</td>
+                            <td class="px-4 py-4 text-right">
+                                <button class="text-slate-400 hover:text-indigo-600 transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr class="hover:bg-slate-50 transition-colors group">
+                            <td class="px-6 py-4">
+                                <div class="font-medium text-slate-900">David Kim</div>
+                                <div class="text-xs font-mono text-slate-400 mt-0.5">ID: 2024-089</div>
+                            </td>
+                            <td class="px-6 py-4">
+                                <span class="inline-flex items-center gap-1.5 py-1 px-2 rounded-md text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                                    Moderate
+                                </span>
+                            </td>
+                            <td class="px-6 py-4 text-slate-600 font-medium">65%</td>
+                            <td class="px-6 py-4 text-right text-slate-400 text-xs">Yesterday</td>
+                            <td class="px-4 py-4 text-right">
+                                <button class="text-slate-400 hover:text-indigo-600 transition-colors">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v.01M12 12v.01M12 19v.01M12 6a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2zm0 7a1 1 0 110-2 1 1 0 010 2z"></path></svg>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm h-fit">
+        <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/30">
+            <h3 class="text-base font-semibold text-slate-800">Risk Distribution</h3>
+        </div>
+        
+        <div class="p-6">
+            <div class="space-y-6">
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-sm font-medium text-slate-600">Safe Zone</span>
+                        <span class="text-sm font-bold text-slate-900">70%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div class="bg-emerald-500 h-2 rounded-full" style="width: 70%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-sm font-medium text-slate-600">Moderate Risk</span>
+                        <span class="text-sm font-bold text-slate-900">20%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div class="bg-amber-400 h-2 rounded-full" style="width: 20%"></div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="flex justify-between items-end mb-2">
+                        <span class="text-sm font-medium text-slate-600">Critical Risk</span>
+                        <span class="text-sm font-bold text-slate-900">10%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 rounded-full h-2 overflow-hidden">
+                        <div class="bg-rose-500 h-2 rounded-full" style="width: 10%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t border-slate-100">
+                <button class="w-full flex items-center justify-center px-4 py-2.5 text-sm font-medium text-indigo-700 bg-indigo-50 border border-transparent rounded-lg hover:bg-indigo-100 transition-colors shadow-sm">
+                    Generate Full Report
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

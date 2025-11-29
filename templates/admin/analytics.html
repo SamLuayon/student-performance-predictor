@@ -1,0 +1,100 @@
+{% extends "admin/_base_admin.html" %}
+
+{% block content %}
+
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+    <div>
+        <h1 class="text-2xl font-bold tracking-tight text-slate-900">Analytics & Reports</h1>
+        <p class="text-sm text-slate-500 mt-1">Deep dive into student performance trends using Matplotlib visualizations.</p>
+    </div>
+    <div class="flex gap-3">
+        <button class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 focus:ring-2 focus:ring-offset-1 focus:ring-slate-200">
+            <svg class="w-4 h-4 mr-2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            Last 30 Days
+        </button>
+        <button class="inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-white rounded-lg bg-indigo-600 hover:bg-indigo-700 shadow-sm shadow-indigo-200 transition-all">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Export Report
+        </button>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
+    
+    <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+            <div>
+                <h3 class="text-lg font-bold text-slate-800">Overall Performance</h3>
+                <p class="text-sm text-slate-500">Predicted outcomes (Pass vs Fail vs At Risk)</p>
+            </div>
+        </div>
+        <div class="w-full h-64 bg-slate-50 rounded-lg flex items-center justify-center border border-slate-100 overflow-hidden">
+            <img src="https://placehold.co/600x400/f8fafc/cbd5e1?text=Matplotlib+Pie+Chart+Area" alt="Performance Pie Chart" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+        <div class="flex justify-between items-start mb-4">
+            <div>
+                <h3 class="text-lg font-bold text-slate-800">Grade Distribution</h3>
+                <p class="text-sm text-slate-500">Frequency of midterm grades across students</p>
+            </div>
+        </div>
+        <div class="w-full h-64 bg-slate-50 rounded-lg flex items-center justify-center border border-slate-100 overflow-hidden">
+            <img src="https://placehold.co/600x400/f8fafc/cbd5e1?text=Matplotlib+Bar+Chart+Area" alt="Grade Distribution Bar Chart" class="w-full h-full object-contain">
+        </div>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <div class="lg:col-span-2 p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+        <div class="flex justify-between items-center mb-4">
+            <div>
+                <h3 class="text-lg font-bold text-slate-800">Impact Analysis</h3>
+                <p class="text-sm text-slate-500">Correlation: Study Hours vs. Average Grade</p>
+            </div>
+        </div>
+        <div class="w-full h-72 bg-slate-50 rounded-lg flex items-center justify-center border border-slate-100 overflow-hidden">
+            <img src="https://placehold.co/800x400/f8fafc/cbd5e1?text=Matplotlib+Line+Chart+Area" alt="Correlation Line Chart" class="w-full h-full object-contain">
+        </div>
+    </div>
+
+    <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden flex flex-col">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-lg font-bold text-slate-800 text-rose-600 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                At Risk Students
+            </h3>
+            <a href="{% url 'student_list' %}" class="text-xs font-medium text-indigo-600 hover:underline">View All</a>
+        </div>
+        
+        <div class="overflow-y-auto flex-1 pr-1 custom-scrollbar" style="max-height: 250px;">
+            <ul class="space-y-3">
+                <li class="flex items-center justify-between p-3 bg-rose-50 rounded-lg border border-rose-100">
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">Michael Chen</p>
+                        <p class="text-xs text-rose-600 font-medium">88% Failure Probability</p>
+                    </div>
+                    <a href="#" class="text-xs bg-white border border-rose-200 text-rose-600 px-2 py-1 rounded hover:bg-rose-100">View</a>
+                </li>
+                <li class="flex items-center justify-between p-3 bg-rose-50 rounded-lg border border-rose-100">
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">Emma Wilson</p>
+                        <p class="text-xs text-rose-600 font-medium">92% Failure Probability</p>
+                    </div>
+                    <a href="#" class="text-xs bg-white border border-rose-200 text-rose-600 px-2 py-1 rounded hover:bg-rose-100">View</a>
+                </li>
+                <li class="flex items-center justify-between p-3 bg-amber-50 rounded-lg border border-amber-100">
+                    <div>
+                        <p class="text-sm font-semibold text-slate-900">James Rodriguez</p>
+                        <p class="text-xs text-amber-600 font-medium">Moderate Risk (65%)</p>
+                    </div>
+                    <a href="#" class="text-xs bg-white border border-amber-200 text-amber-600 px-2 py-1 rounded hover:bg-amber-100">View</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

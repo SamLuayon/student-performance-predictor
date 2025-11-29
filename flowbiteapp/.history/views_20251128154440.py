@@ -1,0 +1,1 @@
+Create a new views.py file inside flowbiteapp/ next to urls.py and add the following content:

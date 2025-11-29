@@ -1,0 +1,87 @@
+{% extends "admin/_base_admin.html" %}
+
+{% block content %}
+
+<nav class="flex mb-5" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+            <a href="{% url 'dashboard' %}" class="inline-flex items-center text-sm font-medium text-slate-500 hover:text-indigo-600">
+                <svg class="w-3 h-3 mr-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20"><path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z"/></svg>
+                Dashboard
+            </a>
+        </li>
+        <li>
+            <a href="{% url 'prediction_input' %}" class="flex items-center text-sm font-medium text-slate-500 hover:text-indigo-600 ml-1 md:ml-2">
+                <svg class="w-3 h-3 mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg>
+                Predict
+            </a>
+        </li>
+        <li aria-current="page">
+            <div class="flex items-center">
+                <svg class="w-3 h-3 text-slate-400 mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/></svg>
+                <span class="ml-1 text-sm font-medium text-slate-900 md:ml-2">Result</span>
+            </div>
+        </li>
+    </ol>
+</nav>
+
+<div class="mb-8">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Prediction Analysis</h1>
+    <p class="text-sm text-slate-500 mt-1">AI-generated performance forecast based on provided metrics.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <div class="lg:col-span-2">
+        <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-8 text-center relative overflow-hidden">
+            
+            <div class="inline-flex items-center justify-center p-4 bg-emerald-100 rounded-full mb-6">
+                <svg class="w-12 h-12 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+            </div>
+            
+            <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Likely to Pass</h2>
+            <p class="text-slate-500 mb-6">Based on the academic data, this student shows strong indicators of success.</p>
+            
+            <div class="max-w-md mx-auto bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <div class="flex justify-between items-center mb-2">
+                    <span class="text-sm font-semibold text-slate-700">Confidence Score</span>
+                    <span class="text-lg font-bold text-indigo-600">92%</span>
+                </div>
+                <div class="w-full bg-slate-200 rounded-full h-3">
+                    <div class="bg-indigo-600 h-3 rounded-full" style="width: 92%"></div>
+                </div>
+                <p class="text-xs text-slate-400 mt-2 text-left">The model is highly confident in this prediction.</p>
+            </div>
+
+            <div class="mt-8 flex justify-center gap-4">
+                <a href="{% url 'prediction_input' %}" class="px-5 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors">
+                    Run Another
+                </a>
+                <button class="px-5 py-2.5 text-sm font-medium text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 shadow-md shadow-indigo-200 transition-colors">
+                    Save Prediction
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-6">
+            <h3 class="text-lg font-semibold text-indigo-900 mb-4 flex items-center gap-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                AI Recommendations
+            </h3>
+            <ul class="space-y-3">
+                <li class="flex items-start gap-3 text-sm text-indigo-800">
+                    <svg class="w-5 h-5 text-indigo-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <span><strong>Maintain Attendance:</strong> Current attendance (92%) is excellent. Keep it above 90%.</span>
+                </li>
+                <li class="flex items-start gap-3 text-sm text-indigo-800">
+                    <svg class="w-5 h-5 text-indigo-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    <span><strong>Increase Study Hours:</strong> Increasing daily study by 1 hour could boost probability to 95%.</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

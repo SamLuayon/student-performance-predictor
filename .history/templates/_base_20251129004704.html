@@ -1,0 +1,163 @@
+{% load compress %}
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}StudentFlow Admin{% endblock %}</title>
+
+    {% compress css %}
+    <link rel="stylesheet" href="{% static 'src/output.css' %}">
+    {% endcompress %}
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Dark scrollbar for the dark sidebar */
+        aside::-webkit-scrollbar { width: 4px; }
+        aside::-webkit-scrollbar-thumb { background-color: #475569; border-radius: 4px; }
+        aside::-webkit-scrollbar-track { background-color: #0f172a; }
+    </style>
+</head>
+
+<body class="bg-gray-50 text-slate-800 antialiased">
+
+    <nav class="fixed top-0 z-50 w-full bg-white border-b border-gray-200 shadow-sm">
+        <div class="px-3 py-3 lg:px-5 lg:pl-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center justify-start">
+                    <button data-drawer-target="logo-sidebar" data-drawer-toggle="logo-sidebar" aria-controls="logo-sidebar" type="button" class="inline-flex items-center p-2 text-sm text-gray-500 rounded-lg sm:hidden hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-gray-200">
+                        <span class="sr-only">Open sidebar</span>
+                        <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <path clip-rule="evenodd" fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 10.5a.75.75 0 01.75-.75h7.5a.75.75 0 010 1.5h-7.5a.75.75 0 01-.75-.75zM2 10a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 10z"></path>
+                        </svg>
+                    </button>
+                    
+                    <a href="/" class="flex ml-2 md:mr-24 items-center gap-2">
+                        <div class="flex items-center justify-center w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-md">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <span class="self-center text-xl font-bold whitespace-nowrap text-slate-900">
+                            Student<span class="text-indigo-600">Flow</span>
+                        </span>
+                    </a>
+                </div>
+                
+                <div class="flex items-center">
+                    <div class="flex items-center ms-3">
+                        <div>
+                            <button type="button" class="flex text-sm bg-gray-800 rounded-full focus:ring-4 focus:ring-indigo-100" aria-expanded="false" data-dropdown-toggle="dropdown-user">
+                                <span class="sr-only">Open user menu</span>
+                                <div class="w-9 h-9 rounded-full bg-indigo-50 border border-indigo-200 flex items-center justify-center text-indigo-700 font-bold">
+                                    A
+                                </div>
+                            </button>
+                        </div>
+                        <div class="z-50 hidden my-4 text-base list-none bg-white divide-y divide-gray-100 rounded shadow-lg" id="dropdown-user">
+                            <div class="px-4 py-3" role="none">
+                                <p class="text-sm text-gray-900 font-semibold" role="none">Admin User</p>
+                                <p class="text-sm font-medium text-gray-500 truncate" role="none">admin@school.edu</p>
+                            </div>
+                            <ul class="py-1" role="none">
+                                <li><a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600" role="menuitem">Dashboard</a></li>
+                                <li><a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600" role="menuitem">Settings</a></li>
+                                <li><a href="#" class="block px-4 py-2 text-sm text-red-600 hover:bg-red-50" role="menuitem">Sign out</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <aside id="logo-sidebar" class="fixed top-0 left-0 z-40 w-64 h-screen pt-20 transition-transform -translate-x-full bg-slate-900 border-r border-slate-800 sm:translate-x-0" aria-label="Sidebar">
+        <div class="h-full px-3 pb-4 overflow-y-auto bg-slate-900">
+            <ul class="space-y-2 font-medium">
+                
+                <li>
+                    <a href="{% url 'dashboard' %}" class="flex items-center p-3 rounded-lg group transition-colors duration-200 
+                        {% if request.resolver_match.url_name == 'dashboard' %}
+                            bg-indigo-600 text-white shadow-md shadow-indigo-900/20
+                        {% else %}
+                            text-slate-300 hover:bg-slate-800 hover:text-white
+                        {% endif %}">
+                        
+                        <svg class="w-5 h-5 transition duration-75 
+                            {% if request.resolver_match.url_name == 'dashboard' %}text-white{% else %}text-slate-400 group-hover:text-white{% endif %}" 
+                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 22 21">
+                            <path d="M16.975 11H10V4.025a1 1 0 0 0-1.066-.998 8.5 8.5 0 1 0 9.039 9.039.999.999 0 0 0-1-1.066h.002Z"/>
+                            <path d="M12.5 0c-.157 0-.311.01-.565.027A1 1 0 0 0 11 1.02V10h8.975a1 1 0 0 0 1-.935c.013-.188.028-.374.028-.565A8.51 8.51 0 0 0 12.5 0Z"/>
+                        </svg>
+                        <span class="ml-3">Dashboard</span>
+                    </a>
+                </li>
+                
+                <li class="pt-4 pb-2">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-3">Academic Management</span>
+                </li>
+
+                <li>
+                    <a href="{% url 'student_list' %}" class="flex items-center p-3 rounded-lg group transition-colors duration-200
+                        {% if request.resolver_match.url_name == 'student_list' %}
+                            bg-indigo-600 text-white shadow-md shadow-indigo-900/20
+                        {% else %}
+                            text-slate-300 hover:bg-slate-800 hover:text-white
+                        {% endif %}">
+                        
+                        <svg class="w-5 h-5 transition duration-75 
+                            {% if request.resolver_match.url_name == 'student_list' %}text-white{% else %}text-slate-400 group-hover:text-white{% endif %}" 
+                            aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 18">
+                            <path d="M14 2a3.963 3.963 0 0 0-1.4.267 6.439 6.439 0 0 1-1.331 6.638A4 4 0 1 0 14 2Zm1 9h-1.264A6.957 6.957 0 0 1 15 15v2a2.97 2.97 0 0 1-.184 1H19a1 1 0 0 0 1-1v-1a5.006 5.006 0 0 0-5-5ZM6.5 9a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9ZM8 10H5a5.006 5.006 0 0 0-5 5v2a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-2a5.006 5.006 0 0 0-5-5Z"/>
+                        </svg>
+                        <span class="flex-1 ml-3 whitespace-nowrap">Students</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="{% url 'prediction_input' %}" class="flex items-center p-3 text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white group transition-colors duration-200">
+                        <svg class="w-5 h-5 text-slate-400 transition duration-75 group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                           <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                        </svg>
+                        <span class="flex-1 ml-3 whitespace-nowrap">Predict Performance</span>
+                    </a>
+                </li>
+
+                <li class="pt-4 pb-2">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider ml-3">Data & Insights</span>
+                </li>
+
+                <li>
+                    <a href="{% url 'analytics' %}" class="flex items-center p-3 text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white group transition-colors duration-200">
+                        <svg class="w-5 h-5 text-slate-400 transition duration-75 group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 18 20">
+                           <path d="M17 5.923A1 1 0 0 0 16 5h-3V4a4 4 0 1 0-8 0v1H2a1 1 0 0 0-1 .923L.166 16.035A4.008 4.008 0 0 0 4 20h10a4.008 4.008 0 0 0 3.834-3.965L17 5.923ZM8 9a2 2 0 1 1-2-2 2 2 0 0 1 2 2Zm-5 0a2 2 0 1 1-2-2 2 2 0 0 1 2 2Zm10 0a2 2 0 1 1-2-2 2 2 0 0 1 2 2Z"/>
+                        </svg>
+                        <span class="flex-1 ml-3 whitespace-nowrap">Analytics</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#" class="flex items-center p-3 text-slate-300 rounded-lg hover:bg-slate-800 hover:text-white group transition-colors duration-200">
+                        <svg class="w-5 h-5 text-slate-400 transition duration-75 group-hover:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                        </svg>
+                        <span class="flex-1 ml-3 whitespace-nowrap">Model Management</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </aside>
+
+    <div class="p-4 sm:ml-64">
+        <div class="mt-14">
+            {% block content %}
+            {% endblock content %}
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@3.1.2/dist/flowbite.min.js"></script>
+</body>
+</html>

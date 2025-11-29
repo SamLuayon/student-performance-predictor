@@ -1,0 +1,130 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<div class="mb-6">
+    <a href="{% url 'student_list' %}" class="inline-flex items-center px-4 py-2 text-sm font-medium text-slate-600 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 hover:text-slate-900 transition-colors shadow-sm">
+        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+        Back to List
+    </a>
+</div>
+
+<div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 mb-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+    <div class="flex items-center gap-5">
+        <div class="w-16 h-16 rounded-full bg-slate-600 text-white flex items-center justify-center text-2xl font-bold">
+            MA
+        </div>
+        <div>
+            <h1 class="text-2xl font-bold text-slate-800">Miguel Abad</h1>
+            <div class="flex items-center gap-2 text-sm text-slate-500 mt-1">
+                <span>BS Computer Science</span>
+                <span class="text-slate-300">•</span>
+                <span>3rd Year</span>
+                <span class="text-slate-300">•</span>
+                <span class="font-mono text-slate-400">ID: 1001</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="flex flex-col items-end">
+        <span class="bg-emerald-100 text-emerald-700 text-sm font-bold px-4 py-1.5 rounded-full">
+            Low Risk
+        </span>
+        <span class="text-xs text-slate-400 mt-1.5">Last Prediction: Today</span>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+    
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 text-center">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Midterm Grade</p>
+        <p class="text-3xl font-bold text-indigo-600 mt-2">1.75</p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 text-center">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Attendance</p>
+        <p class="text-3xl font-bold text-emerald-500 mt-2">92%</p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 text-center">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Quiz Avg</p>
+        <p class="text-3xl font-bold text-indigo-600 mt-2">88</p>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6 text-center">
+        <p class="text-xs font-bold text-slate-400 uppercase tracking-wider">Risk Prob.</p>
+        <p class="text-3xl font-bold text-indigo-600 mt-2">12%</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+    
+    <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl shadow-sm p-6">
+        <h3 class="text-base font-bold text-slate-800 mb-6">Personal Information</h3>
+        
+        <div class="space-y-4">
+            <div class="flex justify-between items-center border-b border-slate-50 pb-3">
+                <span class="text-sm text-slate-500">Age</span>
+                <span class="text-sm font-medium text-slate-900">20 Years Old</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-50 pb-3">
+                <span class="text-sm text-slate-500">Gender</span>
+                <span class="text-sm font-medium text-slate-900">Male</span>
+            </div>
+            <div class="flex justify-between items-center border-b border-slate-50 pb-3">
+                <span class="text-sm text-slate-500">Behavior Score</span>
+                <span class="text-sm font-medium text-slate-900">95 / 100</span>
+            </div>
+            <div class="flex justify-between items-center">
+                <span class="text-sm text-slate-500">Study Hours</span>
+                <span class="text-sm font-medium text-slate-900">4.5 hrs/day</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6">
+        <h3 class="text-base font-bold text-slate-800 mb-6">Prediction Log</h3>
+        
+        <div class="relative border-l border-slate-200 ml-2 space-y-6">
+            
+            <div class="ml-6 relative">
+                <span class="absolute -left-[31px] flex items-center justify-center w-4 h-4 bg-blue-100 rounded-full ring-4 ring-white">
+                    <span class="w-2 h-2 bg-blue-600 rounded-full"></span>
+                </span>
+                <h4 class="text-sm font-medium text-slate-500">Today</h4>
+                <p class="text-base font-bold text-emerald-500 mt-0.5">Pass (94%)</p>
+            </div>
+
+            <div class="ml-6 relative">
+                <span class="absolute -left-[31px] flex items-center justify-center w-4 h-4 bg-amber-100 rounded-full ring-4 ring-white">
+                    <span class="w-2 h-2 bg-amber-500 rounded-full"></span>
+                </span>
+                <h4 class="text-sm font-medium text-slate-500">Last Month</h4>
+                <p class="text-base font-bold text-amber-500 mt-0.5">Moderate Risk</p>
+            </div>
+            
+        </div>
+    </div>
+</div>
+
+<div class="bg-white border border-slate-200 rounded-xl shadow-sm p-6">
+    <h3 class="text-base font-bold text-slate-800 mb-6">Academic Performance Trend</h3>
+    
+    <div class="w-full h-64 bg-slate-50 rounded-lg flex items-center justify-center overflow-hidden">
+        <img src="https://placehold.co/1000x300/f1f5f9/94a3b8?text=Matplotlib+Bar+Chart+Here" alt="Academic Trend Chart" class="w-full h-full object-contain">
+    </div>
+    
+    <div class="flex justify-center gap-6 mt-4 text-xs text-slate-500">
+        <div class="flex items-center gap-2">
+            <span class="w-3 h-3 bg-indigo-400 rounded-sm"></span> 1st Yr
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="w-3 h-3 bg-indigo-400 rounded-sm"></span> 2nd Yr
+        </div>
+        <div class="flex items-center gap-2">
+            <span class="w-3 h-3 bg-emerald-400 rounded-sm"></span> 3rd Yr
+        </div>
+    </div>
+</div>
+
+{% endblock content %}

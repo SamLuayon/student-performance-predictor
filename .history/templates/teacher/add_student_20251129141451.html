@@ -1,0 +1,196 @@
+{% extends "teacher/_base_teacher.html" %}
+
+{% block content %}
+
+<nav class="flex mb-5" aria-label="Breadcrumb">
+    <ol class="inline-flex items-center space-x-1 md:space-x-3">
+        <li class="inline-flex items-center">
+            <a href="{% url 'teacher_dashboard' %}" class="inline-flex items-center text-sm font-medium text-slate-500 hover:text-indigo-600">
+                <svg class="w-3 h-3 mr-2.5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="m19.707 9.293-2-2-7-7a1 1 0 0 0-1.414 0l-7 7-2 2a1 1 0 0 0 1.414 1.414L2 10.414V18a2 2 0 0 0 2 2h3a1 1 0 0 0 1-1v-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v4a1 1 0 0 0 1 1h3a2 2 0 0 0 2-2v-7.586l.293.293a1 1 0 0 0 1.414-1.414Z"/>
+                </svg>
+                Dashboard
+            </a>
+        </li>
+        <li>
+            <div class="flex items-center">
+                <svg class="w-3 h-3 text-slate-400 mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+                </svg>
+                <a href="{% url 'teacher_student_list' %}" class="ml-1 text-sm font-medium text-slate-500 hover:text-indigo-600 md:ml-2">Students</a>
+            </div>
+        </li>
+        <li aria-current="page">
+            <div class="flex items-center">
+                <svg class="w-3 h-3 text-slate-400 mx-1" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 6 10">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 9 4-4-4-4"/>
+                </svg>
+                <span class="ml-1 text-sm font-medium text-slate-900 md:ml-2">Add Student</span>
+            </div>
+        </li>
+    </ol>
+</nav>
+
+<div class="mb-8">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Add New Student</h1>
+    <p class="text-sm text-slate-500 mt-1">Enter student details and academic metrics to generate a prediction.</p>
+</div>
+
+<form id="addStudentForm" action="#" method="POST"> 
+    {% csrf_token %}
+    
+    <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+                <h3 class="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                    Student Profile
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="md:col-span-2">
+                        <label for="name" class="block mb-2 text-sm font-medium text-slate-700">Full Name</label>
+                        <input type="text" id="name" name="name" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5" placeholder="e.g. Sarah Jenkins" required>
+                    </div>
+
+                    <div>
+                        <label for="age" class="block mb-2 text-sm font-medium text-slate-700">Age</label>
+                        <input type="number" id="age" name="age" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5" placeholder="e.g. 20" required>
+                    </div>
+
+                    <div>
+                        <label for="gender" class="block mb-2 text-sm font-medium text-slate-700">Gender</label>
+                        <select id="gender" name="gender" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="year_level" class="block mb-2 text-sm font-medium text-slate-700">Year Level</label>
+                        <select id="year_level" name="year_level" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5">
+                            <option value="1st Year">1st Year</option>
+                            <option value="2nd Year">2nd Year</option>
+                            <option value="3rd Year">3rd Year</option>
+                            <option value="4th Year">4th Year</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="text-lg font-semibold text-slate-800 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        Performance Metrics
+                    </h3>
+                    <span class="bg-slate-100 text-slate-600 text-xs font-medium px-2.5 py-0.5 rounded border border-slate-200">Required for ML</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    
+                    <div>
+                        <label for="study_hours" class="block mb-2 text-sm font-medium text-slate-700">Study Hours (Daily)</label>
+                        <input type="number" step="0.1" id="study_hours" name="study_hours" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5" placeholder="e.g. 4.5" required>
+                    </div>
+
+                    <div>
+                        <label for="attendance_rate" class="block mb-2 text-sm font-medium text-slate-700">Attendance Rate (%)</label>
+                        <input type="number" step="0.1" min="0" max="100" id="attendance_rate" name="attendance_rate" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5" placeholder="e.g. 95.0" required>
+                    </div>
+
+                    <div>
+                        <label for="quiz_average" class="block mb-2 text-sm font-medium text-slate-700">Quiz Average (0-100)</label>
+                        <input type="number" step="0.1" min="0" max="100" id="quiz_average" name="quiz_average" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5" placeholder="e.g. 88.5" required>
+                    </div>
+
+                    <div>
+                        <label for="midterm_grade" class="block mb-2 text-sm font-medium text-slate-700">Midterm Grade</label>
+                        <input type="number" step="0.1" id="midterm_grade" name="midterm_grade" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5" placeholder="e.g. 92.0" required>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <label for="behavior_score" class="block mb-2 text-sm font-medium text-slate-700">Behavior Score</label>
+                        <input type="number" step="1" id="behavior_score" name="behavior_score" class="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-indigo-500 focus:border-indigo-500 block w-full p-2.5" placeholder="e.g. 95" required>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-6">
+            <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm sticky top-24">
+                <h3 class="text-base font-semibold text-slate-800 mb-4">Actions</h3>
+                <div class="flex flex-col gap-3">
+                    <button type="submit" class="w-full text-white bg-indigo-600 hover:bg-indigo-700 focus:ring-4 focus:ring-indigo-200 font-medium rounded-lg text-sm px-5 py-2.5 text-center shadow-md shadow-indigo-200 transition-all">
+                        Add Student
+                    </button>
+                    <a href="{% url 'teacher_student_list' %}" class="w-full text-slate-700 bg-white border border-slate-300 focus:ring-4 focus:ring-slate-100 font-medium rounded-lg text-sm px-5 py-2.5 text-center hover:bg-slate-50 transition-all">
+                        Cancel
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>
+
+<div id="toast-success" class="fixed top-5 right-5 flex items-center w-full max-w-xs p-4 mb-4 text-emerald-800 bg-emerald-100 rounded-lg shadow-lg border border-emerald-200 transition-opacity duration-300 opacity-0 invisible z-50" role="alert">
+    <div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-emerald-600 bg-white rounded-lg">
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 8.207-4 4a1 1 0 0 1-1.414 0l-2-2a1 1 0 0 1 1.414-1.414L9 10.586l3.293-3.293a1 1 0 0 1 1.414 1.414Z"/>
+        </svg>
+        <span class="sr-only">Check icon</span>
+    </div>
+    <div class="ml-3 text-sm font-semibold">Student added successfully.</div>
+    <button type="button" class="ml-auto -mx-1.5 -my-1.5 bg-emerald-100 text-emerald-500 hover:text-emerald-900 rounded-lg focus:ring-2 focus:ring-emerald-300 p-1.5 hover:bg-emerald-200 inline-flex items-center justify-center h-8 w-8" data-dismiss-target="#toast-success" aria-label="Close">
+        <span class="sr-only">Close</span>
+        <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+        </svg>
+    </button>
+</div>
+
+<div id="toast-error" class="fixed top-5 right-5 flex items-center w-full max-w-xs p-4 mb-4 text-rose-800 bg-rose-100 rounded-lg shadow-lg border border-rose-200 transition-opacity duration-300 opacity-0 invisible z-50" role="alert">
+    <div class="inline-flex items-center justify-center flex-shrink-0 w-8 h-8 text-rose-600 bg-white rounded-lg">
+        <svg class="w-5 h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 20 20">
+            <path d="M10 .5a9.5 9.5 0 1 0 9.5 9.5A9.51 9.51 0 0 0 10 .5Zm3.707 11.793a1 1 0 1 1-1.414 1.414L10 11.414l-2.293 2.293a1 1 0 0 1-1.414-1.414L8.586 10 6.293 7.707a1 1 0 0 1 1.414-1.414L10 8.586l2.293-2.293a1 1 0 0 1 1.414 1.414L11.414 10l2.293 2.293Z"/>
+        </svg>
+        <span class="sr-only">Error icon</span>
+    </div>
+    <div class="ml-3 text-sm font-semibold">Failed to add student. Try again.</div>
+    <button type="button" class="ml-auto -mx-1.5 -my-1.5 bg-rose-100 text-rose-500 hover:text-rose-900 rounded-lg focus:ring-2 focus:ring-rose-300 p-1.5 hover:bg-rose-200 inline-flex items-center justify-center h-8 w-8" data-dismiss-target="#toast-error" aria-label="Close">
+        <span class="sr-only">Close</span>
+        <svg class="w-3 h-3" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 14 14">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m1 1 6 6m0 0 6 6M7 7l6-6M7 7l-6 6"/>
+        </svg>
+    </button>
+</div>
+
+<script>
+    document.getElementById('addStudentForm').addEventListener('submit', function(event) {
+        event.preventDefault(); 
+        
+        const nameInput = document.getElementById('name').value.toLowerCase();
+        let toast;
+
+        if(nameInput === 'error') {
+            toast = document.getElementById('toast-error');
+        } else {
+            toast = document.getElementById('toast-success');
+            this.reset(); // Only clear form on success
+        }
+        
+        // Show selected toast
+        toast.classList.remove('invisible', 'opacity-0');
+
+        // Hide after 3 seconds
+        setTimeout(() => {
+            toast.classList.add('opacity-0');
+            setTimeout(() => toast.classList.add('invisible'), 300);
+        }, 3000);
+    });
+</script>
+
+{% endblock content %}

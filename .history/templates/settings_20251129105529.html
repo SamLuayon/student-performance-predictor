@@ -1,0 +1,135 @@
+{% extends "_base.html" %}
+
+{% block content %}
+
+<div class="mb-8">
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">System Settings</h1>
+    <p class="text-sm text-slate-500 mt-1">Manage application configuration, user access, and prediction thresholds.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    
+    <div class="lg:col-span-2 space-y-6">
+        
+        <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                    Prediction Thresholds
+                </h3>
+                <span class="text-xs font-medium px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-100">Global Model Settings</span>
+            </div>
+            
+            <form action="#">
+                <div class="space-y-6">
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <label for="risk-cutoff" class="text-sm font-medium text-slate-700">"At Risk" Cutoff</label>
+                            <span class="text-sm font-bold text-rose-600">&lt; 60%</span>
+                        </div>
+                        <input id="risk-cutoff" type="range" value="60" min="0" max="100" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-rose-600">
+                        <p class="mt-1 text-xs text-slate-500">Students with a probability score below this value are flagged as <strong>Critical Risk</strong>.</p>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between mb-2">
+                            <label for="safe-cutoff" class="text-sm font-medium text-slate-700">"Safe" Threshold</label>
+                            <span class="text-sm font-bold text-emerald-600">&gt; 80%</span>
+                        </div>
+                        <input id="safe-cutoff" type="range" value="80" min="0" max="100" class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600">
+                        <p class="mt-1 text-xs text-slate-500">Students above this score are marked <strong>Safe</strong>. The range between 60-80% is <strong>Moderate</strong>.</p>
+                    </div>
+                </div>
+                
+                <div class="mt-6 pt-4 border-t border-slate-100 flex justify-end">
+                    <button type="button" class="px-4 py-2 text-sm font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 transition-colors shadow-sm">
+                        Update Thresholds
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                    <svg class="w-5 h-5 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    Manage Accounts
+                </h3>
+                <button class="text-sm text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded-md font-medium transition-colors">
+                    + Add User
+                </button>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left text-slate-500">
+                    <thead class="text-xs text-slate-700 uppercase bg-slate-50">
+                        <tr>
+                            <th scope="col" class="px-4 py-3">User</th>
+                            <th scope="col" class="px-4 py-3">Role</th>
+                            <th scope="col" class="px-4 py-3">Status</th>
+                            <th scope="col" class="px-4 py-3 text-right">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100">
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-medium text-slate-900">Admin User (You)</td>
+                            <td class="px-4 py-3">Administrator</td>
+                            <td class="px-4 py-3"><span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded">Active</span></td>
+                            <td class="px-4 py-3 text-right"><span class="text-slate-400 cursor-not-allowed">Edit</span></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-medium text-slate-900">John Doe</td>
+                            <td class="px-4 py-3">Teacher</td>
+                            <td class="px-4 py-3"><span class="bg-green-100 text-green-800 text-xs font-medium px-2 py-0.5 rounded">Active</span></td>
+                            <td class="px-4 py-3 text-right"><a href="#" class="text-indigo-600 hover:underline">Edit</a></td>
+                        </tr>
+                        <tr class="hover:bg-slate-50">
+                            <td class="px-4 py-3 font-medium text-slate-900">Jane Smith</td>
+                            <td class="px-4 py-3">Teacher</td>
+                            <td class="px-4 py-3"><span class="bg-gray-100 text-gray-800 text-xs font-medium px-2 py-0.5 rounded">Inactive</span></td>
+                            <td class="px-4 py-3 text-right"><a href="#" class="text-indigo-600 hover:underline">Edit</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="space-y-6">
+        
+        <div class="p-6 bg-white border border-slate-200 rounded-xl shadow-sm">
+            <h3 class="text-base font-bold text-slate-900 mb-4">System Status</h3>
+            <div class="space-y-3">
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-500">Database Connection</span>
+                    <span class="text-emerald-600 font-medium flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Online</span>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-500">Model Engine</span>
+                    <span class="text-emerald-600 font-medium flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> Ready</span>
+                </div>
+                <div class="flex justify-between items-center text-sm">
+                    <span class="text-slate-500">Last Backup</span>
+                    <span class="text-slate-900 font-medium">2 hours ago</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-6 bg-slate-50 border border-slate-200 rounded-xl">
+            <h3 class="text-base font-bold text-slate-900 mb-2">Data Management</h3>
+            <p class="text-xs text-slate-500 mb-4">Create a secure backup of all student records and prediction history.</p>
+            
+            <button class="w-full flex items-center justify-center px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 transition-colors mb-3">
+                <svg class="w-4 h-4 mr-2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                Download Backup (.SQL)
+            </button>
+            <button class="w-full flex items-center justify-center px-4 py-2 text-sm font-medium text-rose-700 bg-rose-50 border border-rose-200 rounded-lg hover:bg-rose-100 transition-colors">
+                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                Clear All Logs
+            </button>
+        </div>
+
+    </div>
+</div>
+
+{% endblock content %}
